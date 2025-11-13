@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.2'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.local.inter'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Starter for web applications
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Spring Boot Starter for Data JPA (for SQL interaction)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // MySQL Connector
+    runtimeOnly 'mysql:mysql-connector-java:8.0.33' // MySQL
+
+    // Spring Boot Starter for Actuator (production-ready features like monitoring)
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // Spring Boot DevTools (useful for development, enables live reload, etc.)
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Test dependencies
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+java {
+    sourceCompatibility = '17' // Or your desired Java version (e.g., '21')
+}
+
+bootJar {
+    archiveFileName = "${project.name}-${version}.jar"
+}
